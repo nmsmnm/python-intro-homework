@@ -51,9 +51,39 @@ def fetch_data(region=None):
     return all_records
 
 
+def process_data(records):
+    countries = []
+
+    for record in records:
+        names = record.get("names") or {}
+        capitals = record.get("capitals") or []
+
+        if capitals:
+            capital = capitals[0].get("name") or "N/A"
+        else:
+            capital = "N/A"
+
+        country = {
+            "name": names.get("common") or "N/A",
+            "capital": capital,
+            "region": record.get("region") or "N/A",
+            "population": record.get("population") or 0
+        }
+
+        countries.append(country)
+
+    return countries
+
+
 def main():
     records = fetch_data()
+    countries = process_data(records)
+
     print(f"Countries fetched: {len(records)}")
+    print(f"Countries processed: {len(countries)}")
+
+    for country in countries[:5]:
+        print(country)
 
 
 if __name__ == "__main__":
